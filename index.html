@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Belajar Muamalah Interaktif PAI SMK — SMK Negeri 3 Bone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f5132;
+      --primary-light: #198754;
+      --primary-soft: #e8f5ee;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 81, 50, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+    /* Header / Navbar */
+    header {
+      background: linear-gradient(135deg, #0b3d26 0%, #146c43 100%);
+      color: #fff;
+      padding: 1.25rem 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .brand span {
+      font-size: 0.82rem;
+      opacity: 0.9;
+      display: block;
+    }
+    .badge-ver {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+    /* Navigation Tabs */
+    nav.tabs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      scrollbar-width: none;
+    }
+    nav.tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.22); }
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    /* Main Content Sections */
+    main { padding: 1.75rem 0 3rem; }
+    .page-section { display: none; animation: fadeIn 0.28s ease; }
+    .page-section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(120deg, #e8f5ee 0%, #fef9ec 100%);
+      border: 1px solid #cce7d8;
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+    }
+    .hero h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #0b3d26;
+      margin-bottom: 0.6rem;
+      line-height: 1.3;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .info-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+    }
+    .info-box h4 { color: var(--primary); margin-bottom: 0.35rem; font-size: 1rem; }
+    .arabic {
+      font-family: 'Amiri', serif;
+      font-size: 1.45rem;
+      text-align: right;
+      direction: rtl;
+      color: #0b3d26;
+      background: #f8fafc;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin: 0.75rem 0;
+    }
+
+    /* Infographics Visual Cards */
+    .infographic-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .infographic-head {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.9rem 1.1rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .infographic-head.amber { background: #b45309; }
+    .infographic-head.teal { background: #0f766e; }
+    .infographic-body { padding: 1.1rem; font-size: 0.96rem; }
+    .infographic-body ul { padding-left: 1.2rem; margin-top: 0.4rem; }
+    .infographic-body li { margin-bottom: 0.4rem; }
+    .infographic-foot {
+      background: #f1f5f9;
+      padding: 0.65rem 1rem;
+      font-size: 0.88rem; /* Diperbesar sesuai revisi LK-5 agar terbaca jelas di HP 5.5 inci */
+      color: #334155;
+      font-weight: 600;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Case Studies Accordion / Cards */
+    .case-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      background: #fff;
+    }
+    .case-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+    .case-toggle {
+      margin-top: 0.75rem;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #b7dfca;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .case-answer {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent);
+      font-size: 0.93rem;
+    }
+
+    /* Quiz Styling */
+    .quiz-guide {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.93rem;
+      color: #1e3a8a;
+    }
+    .question-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+      background: #fff;
+    }
+    .question-item p.q-text { font-weight: 700; margin-bottom: 0.75rem; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .option-label:hover { background: #f8fafc; }
+    .option-label input { margin-top: 0.25rem; transform: scale(1.15); }
+    .feedback-msg {
+      margin-top: 0.6rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
+    .feedback-msg.correct { background: #dcfce7; color: #166534; }
+    .feedback-msg.wrong { background: #fee2e2; color: #991b1b; }
+
+    /* Buttons & Bottom Nav (Spaced per LK-5 revision) */
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.8rem 1.4rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-primary:hover { background: #0b3d26; }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      padding: 0.75rem 1.3rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem; /* Jarak aman antar tombol di mobile sesuai revisi LK-5 */
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 2px dashed var(--border);
+    }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-weight: 700; margin-bottom: 0.35rem; font-size: 0.94rem; }
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .score-banner {
+      display: none;
+      background: linear-gradient(135deg, #0f5132, #198754);
+      color: #fff;
+      padding: 1.25rem;
+      border-radius: 14px;
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 1.75rem 1rem;
+      font-size: 0.86rem;
+      text-align: center;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🕌</div>
+        <div>
+          <h1>Portal Belajar Muamalah Interaktif PAI SMK</h1>
+          <span>SMK Negeri 3 Bone • Fase F (Kelas XI) • Guru: Avida Virya, S.Pd.</span>
+        </div>
+      </div>
+      <span class="badge-ver">Versi Final v1.0</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="switchTab(0)">1. Beranda & Peta Belajar</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. Materi & Infografis</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. Video & Studi Kasus SMK</button>
+      <button class="tab-btn" onclick="switchTab(3)">4. Kuis Evaluasi HOTS</button>
+      <button class="tab-btn" onclick="switchTab(4)">5. Refleksi & Bantuan</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HALAMAN 1: BERANDA & PETA BELAJAR -->
+  <section id="sec-0" class="page-section active">
+    <div class="hero">
+      <span class="hero-tag">Pendidikan Agama Islam dan Budi Pekerti — Elemen Fikih</span>
+      <h2>Menerapkan Prinsip Fikih Muamalah di Dunia Usaha dan Industri (DUDI)</h2>
+      <p>Selamat datang di portal pembelajaran digital interaktif. Media ini dirancang khusus agar peserta didik SMK Negeri 3 Bone mampu memahami dan mempraktikkan transaksi syariah yang jujur, amanah, dan bebas dari unsur terlarang di era ekonomi digital.</p>
+      <div style="margin-top: 1.1rem;">
+        <button class="btn-primary" onclick="switchTab(1)">Mulai Belajar Sekarang →</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">Capaian & Tujuan Pembelajaran (Fase F)</h3>
+      <p class="section-sub">Alokasi Waktu: 2 Pertemuan (2 × 3 JP) — Kurikulum Merdeka</p>
+      <div class="grid-2">
+        <div class="info-box">
+          <h4>🎯 Tujuan Pembelajaran</h4>
+          <ul style="padding-left: 1.15rem; font-size: 0.94rem;">
+            <li>Menganalisis ketentuan akad jual beli, <em>syirkah</em>, dan perbankan syariah sesuai dalil Al-Qur'an dan Hadis.</li>
+            <li>Mengidentifikasi praktik transaksi yang dilarang (<em>riba, gharar, maisir, tadlis</em>) pada bisnis digital dan dunia kerja SMK.</li>
+            <li>Menyajikan solusi pemecahan kasus muamalah berbasis etika kerja Islami.</li>
+          </ul>
+        </div>
+        <div class="info-box" style="background: #fef9ec; border-left-color: #d97706;">
+          <h4 style="color: #92400e;">🧭 Alur Belajar 5 Langkah</h4>
+          <ol style="padding-left: 1.2rem; font-size: 0.94rem;">
+            <li>Pahami peta belajar pada halaman <strong>Beranda</strong>.</li>
+            <li>Pelajari dalil dan 3 infografis skema akad pada <strong>Materi & Infografis</strong>.</li>
+            <li>Analisis 3 studi kasus DUDI SMK pada <strong>Video & Studi Kasus</strong>.</li>
+            <li>Uji pemahaman melalui <strong>Kuis Evaluasi HOTS</strong> otomatis.</li>
+            <li>Kirim catatan pemahaman pada <strong>Refleksi & Bantuan</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <span></span>
+      <button class="btn-primary" onclick="switchTab(1)">Lanjut ke Materi & Infografis →</button>
+    </div>
+  </section>
+
+  <!-- HALAMAN 2: RUANG MATERI & INFOGRAFIS -->
+  <section id="sec-1" class="page-section">
+    <div class="card">
+      <h3 class="section-title">Landasan Dalil & Prinsip Dasar Muamalah</h3>
+      <p class="section-sub">Hukum asal muamalah adalah mubah (boleh) selama tidak ada dalil yang melarangnya dan terbebas dari kezaliman.</p>
+      <div class="arabic">وَأَحَلَّ اللَّهُ الْبَيْعَ وَحَرَّمَ الرِّبَا</div>
+      <p style="font-size: 0.94rem; color: #334155;">
+        <strong>Artinya:</strong> <em>"Padahal Allah telah menghalalkan jual beli dan mengharamkan riba."</em> (Q.S. Al-Baqarah [2]: 275). Prinsip utama transaksi dalam Islam meliputi kerelaan kedua belah pihak (<em>'an taradhin</em>), kejelasan objek dan harga, serta kejujuran tanpa penipuan (<em>tadlis</em>).
+      </p>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">Infografis Ringkas Skema Akad Muamalah</h3>
+      <p class="section-sub">Tampilan dioptimalkan agar terbaca jelas pada layar smartphone maupun laptop.</p>
+      <div class="grid-3">
+        <!-- Infografis 1 -->
+        <div class="infographic-card">
+          <div class="infographic-head">1. Jual Beli (Al-Bai') & E-Commerce</div>
+          <div class="infographic-body">
+            <strong>Rukun & Syarat Sah:</strong>
+            <ul>
+              <li><strong>Pelaku (Penjual & Pembeli):</strong> Berakal, baligh, dan atas kehendak sendiri.</li>
+              <li><strong>Objek Barang/Jasa:</strong> Halal, suci, bermanfaat, jelas spesifikasinya, dan milik sah penjual.</li>
+              <li><strong>Sighat (Ijab Kabul):</strong> Kesepakatan jelas (lisan, tulisan, atau klik transaksi digital).</li>
+            </ul>
+            <p style="margin-top: 0.5rem; color: #991b1b; font-size: 0.9rem;"><strong>Hindari:</strong> Barang fiktif, foto tidak sesuai kondisi asli (<em>tadlis</em>), dan ketidakpastian spesifikasi (<em>gharar</em>).</p>
+          </div>
+          <div class="infographic-foot">Infografis 1 • Desain oleh Avida Virya, S.Pd.</div>
+        </div>
+
+        <!-- Infografis 2 (Font diperbesar sesuai revisi LK-5) -->
+        <div class="infographic-card">
+          <div class="infographic-head amber">2. Skema Akad Syirkah (Kerja Sama)</div>
+          <div class="infographic-body">
+            <strong>Bentuk Kemitraan Usaha SMK:</strong>
+            <ul>
+              <li><strong>Syirkah 'Inan:</strong> Dua pihak atau lebih menyertakan modal dan tenaga; bagi hasil sesuai kesepakatan awal.</li>
+              <li><strong>Mudharabah:</strong> Pemilik modal (<em>shahibul maal</em>) membiayai pengelola usaha (<em>mudharib</em>) dengan nisbah keuntungan disepakati di awal.</li>
+              <li><strong>Musyarakah:</strong> Kerja sama modal bersama untuk proyek usaha bengkel, kuliner, atau jasa kreatif.</li>
+            </ul>
+          </div>
+          <div class="infographic-foot">Catatan: Kerugian finansial ditanggung proporsional sesuai porsi modal kecuali akibat kelalaian pengelola.</div>
+        </div>
+
+        <!-- Infografis 3 -->
+        <div class="infographic-card">
+          <div class="infographic-head teal">3. Perbankan Syariah vs Konvensional</div>
+          <div class="infographic-body">
+            <strong>Perbedaan Mendasar:</strong>
+            <ul>
+              <li><strong>Basis Transaksi:</strong> Akad riil (<em>murabahah</em>/jual beli, <em>ijarah</em>/sewa, bagi hasil) vs sistem bunga pinjaman.</li>
+              <li><strong>Pengawasan:</strong> Diawasi Dewan Pengawas Syariah (DPS) dan OJK.</li>
+              <li><strong>Investasi:</strong> Hanya menyalurkan dana pada sektor usaha yang halal dan produktif.</li>
+            </ul>
+          </div>
+          <div class="infographic-foot">Infografis 3 • Referensi Buku Teks PAI Fase F</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <button class="btn-outline" onclick="switchTab(0)">← Kembali ke Beranda</button>
+      <button class="btn-primary" onclick="switchTab(2)">Lanjut ke Studi Kasus SMK →</button>
+    </div>
+  </section>
+
+  <!-- HALAMAN 3: VIDEO & STUDI KASUS DUDI SMK -->
+  <section id="sec-2" class="page-section">
+    <div class="card">
+      <h3 class="section-title">Video & Studi Kasus Dunia Usaha / Industri (DUDI) SMK</h3>
+      <p class="section-sub">Diskusikan 3 kasus nyata berikut bersama kelompok sesuai kompetensi keahlian di SMK Negeri 3 Bone.</p>
+
+      <div class="info-box" style="margin-bottom: 1.25rem;">
+        <h4>🎬 Panduan Simulasi Video Pembelajaran (Durasi 3 Menit)</h4>
+        <p style="font-size: 0.93rem;">Pada kelas tatap muka maupun akses daring, guru menayangkan demonstrasi alur transaksi syariah pada usaha rintisan siswa SMK (<em>Teaching Factory</em>), mencakup transparansi harga, akad pemesanan (<em>salam/istishna'</em>), dan etika pelayanan pelanggan.</p>
+      </div>
+
+      <!-- Kasus 1 -->
+      <div class="case-card">
+        <span class="case-badge">Studi Kasus 1 • Jurusan Teknik / Otomotif</span>
+        <h4>Pre-Order & Dropship Suku Cadang Kendaraan</h4>
+        <p style="font-size: 0.95rem; margin-top: 0.35rem;">Ahmad membuka jasa pemesanan suku cadang motor secara daring dengan sistem <em>dropship</em>. Ia memajang foto produk berkualitas tinggi dari pemasok tanpa menjelaskan bahwa barang yang dikirim adalah komponen tiruan (KW), serta belum memiliki izin menjual dari pemilik stok.</p>
+        <button class="case-toggle" onclick="toggleCase('ans-1')">Lihat Analisis Hukum Muamalah ▼</button>
+        <div id="ans-1" class="case-answer">
+          <strong>Analisis Syariah:</strong> Transaksi tersebut mengandung unsur <strong><em>tadlis</em> (penipuan kualitas)</strong> karena menyembunyikan status barang tiruan, serta berpotensi melanggar syarat kepemilikan/izin jual. <strong>Solusi Islami:</strong> Gunakan akad <em>wakalah</em> (perwakilan resmi dari pemasok) atau akad <em>salam</em> dengan mencantumkan spesifikasi jujur (ori/aftermarket) dan estimasi waktu kirim secara transparan.
+        </div>
+      </div>
+
+      <!-- Kasus 2 -->
+      <div class="case-card">
+        <span class="case-badge">Studi Kasus 2 • Jurusan Kuliner / Wirausaha Siswa</span>
+        <h4>Akad Mudharabah Usaha Kedai Kopi & Roti Siswa</h4>
+        <p style="font-size: 0.95rem; margin-top: 0.35rem;">Siti memiliki keahlian tata boga tetapi tidak memiliki modal. Rina bersedia menginvestasikan Rp3.000.000 dengan syarat Siti wajib mengembalikan modal beserta keuntungan tetap Rp500.000 setiap bulan, baik kedai untung maupun merugi.</p>
+        <button class="case-toggle" onclick="toggleCase('ans-2')">Lihat Analisis Hukum Muamalah ▼</button>
+        <div id="ans-2" class="case-answer">
+          <strong>Analisis Syariah:</strong> Menetapkan nominal keuntungan tetap yang dijamin di awal tanpa melihat hasil usaha menyalahi prinsip <em>mudharabah</em> dan mengarah pada praktik <strong>riba</strong>. <strong>Solusi Islami:</strong> Ubah kesepakatan menjadi pembagian persentase keuntungan (<em>nisbah</em>), misalnya 60% untuk Siti (pengelola) dan 40% untuk Rina (pemodal) dari laba bersih riil.
+        </div>
+      </div>
+
+      <!-- Kasus 3 -->
+      <div class="case-card">
+        <span class="case-badge">Studi Kasus 3 • Pembiayaan Modal Kerja Lulusan SMK</span>
+        <h4>Membeli Peralatan Studio Desain dengan Pembiayaan Syariah</h4>
+        <p style="font-size: 0.95rem; margin-top: 0.35rem;">Lulusan SMK membutuhkan komputer desain seharga Rp12.000.000 untuk membuka jasa percetakan. Ia mengajukan pembiayaan ke Bank Syariah menggunakan akad <em>Murabahah</em> dengan pembayaran cicilan selama 12 bulan.</p>
+        <button class="case-toggle" onclick="toggleCase('ans-3')">Lihat Analisis Hukum Muamalah ▼</button>
+        <div id="ans-3" class="case-answer">
+          <strong>Analisis Syariah:</strong> Akad <strong><em>Murabahah</em></strong> sah menurut syariah apabila bank membeli komputer tersebut terlebih dahulu sehingga menjadi milik bank, lalu menjualnya kembali kepada nasabah dengan menyebutkan harga pokok Rp12.000.000 ditambah margin keuntungan yang disepakati bersama dan bersifat tetap hingga lunas.
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <button class="btn-outline" onclick="switchTab(1)">← Kembali ke Materi</button>
+      <button class="btn-primary" onclick="switchTab(3)">Lanjut ke Kuis Evaluasi HOTS →</button>
+    </div>
+  </section>
+
+  <!-- HALAMAN 4: KUIS EVALUASI HOTS -->
+  <section id="sec-3" class="page-section">
+    <div class="card">
+      <h3 class="section-title">Kuis Evaluasi Interaktif Berbasis HOTS</h3>
+      <p class="section-sub">Kerjakan soal analisis kasus berikut untuk mengukur ketercapaian tujuan pembelajaran.</p>
+
+      <!-- Kotak Petunjuk 3 Langkah sesuai revisi LK-5 -->
+      <div class="quiz-guide">
+        <strong>📌 Petunjuk Pengerjaan Kuis (3 Langkah Mudah):</strong>
+        <ol style="padding-left: 1.25rem; margin-top: 0.3rem;">
+          <li>Isi <strong>Nama Lengkap</strong> dan <strong>Kelas</strong> pada kolom di bawah ini.</li>
+          <li>Pilih satu jawaban paling tepat pada setiap soal analisis kasus.</li>
+          <li>Klik tombol <strong>"Periksa Jawaban & Lihat Skor"</strong> untuk melihat nilai dan pembahasan langsung.</li>
+        </ol>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 1rem;">
+        <div class="form-group">
+          <label for="studentName">Nama Lengkap Murid</label>
+          <input type="text" id="studentName" class="form-control" placeholder="Contoh: Muh. Fadli" />
+        </div>
+        <div class="form-group">
+          <label for="studentClass">Kelas / Kompetensi Keahlian</label>
+          <input type="text" id="studentClass" class="form-control" placeholder="Contoh: XI TKJ 1" />
+        </div>
+      </div>
+
+      <div id="quizContainer"></div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem;">
+        <button class="btn-primary" onclick="gradeQuiz()">Periksa Jawaban & Lihat Skor</button>
+        <button class="btn-outline" onclick="resetQuiz()">Ulangi Kuis</button>
+      </div>
+
+      <div id="scoreBanner" class="score-banner"></div>
+    </div>
+
+    <div class="bottom-nav">
+      <button class="btn-outline" onclick="switchTab(2)">← Kembali ke Studi Kasus</button>
+      <button class="btn-primary" onclick="switchTab(4)">Lanjut ke Refleksi & Bantuan →</button>
+    </div>
+  </section>
+
+  <!-- HALAMAN 5: REFLEKSI, TUGAS & BANTUAN -->
+  <section id="sec-4" class="page-section">
+    <div class="card">
+      <h3 class="section-title">Lembar Refleksi Diri & Aksi Nyata</h3>
+      <p class="section-sub">Isi refleksi pembelajaran hari ini untuk mendokumentasikan pemahaman dan komitmen etika bermuamalah.</p>
+
+      <!-- Panduan 3 poin pengisian refleksi sesuai revisi LK-5 -->
+      <div class="info-box" style="margin-bottom: 1.15rem;">
+        <h4>📝 Panduan Pengisian Refleksi & Pengiriman Tugas:</h4>
+        <ol style="padding-left: 1.2rem; font-size: 0.92rem;">
+          <li>Tuliskan satu nilai kejujuran atau amanah muamalah yang paling relevan dengan jurusan Anda.</li>
+          <li>Uraikan rencana penerapan transaksi halal dalam kehidupan sehari-hari atau proyek wirausaha sekolah.</li>
+          <li>Jika mengunggah berkas tugas kelompok, pastikan menggunakan format <strong>PDF atau foto jelas</strong> sebelum menekan tombol kirim.</li>
+        </ol>
+      </div>
+
+      <form onsubmit="submitReflection(event)">
+        <div class="form-group">
+          <label>1. Hal baru apa yang paling bermakna dari pembelajaran Fikih Muamalah hari ini?</label>
+          <textarea id="ref1" rows="3" class="form-control" required placeholder="Tuliskan pemahaman utama Anda..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>2. Bagaimana rencana Anda menerapkan prinsip transaksi syariah di lingkungan sekolah atau dunia kerja (PKL)?</label>
+          <textarea id="ref2" rows="3" class="form-control" required placeholder="Tuliskan rencana aksi nyata Anda..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Simpan & Kirim Refleksi ✓</button>
+      </form>
+
+      <div id="refSuccess" style="display:none; margin-top: 1rem; padding: 1rem; background: #dcfce7; color: #166534; border-radius: 10px; font-weight: 600;">
+        ✅ Terima kasih! Refleksi pembelajaran Anda berhasil dicatat. Tetap jaga kejujuran dan amanah dalam setiap aktivitas muamalah.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">Bantuan & Kontak Guru Pengampu</h3>
+      <p style="font-size: 0.94rem;">Apabila mengalami kendala saat membuka materi, infografis, atau mengerjakan kuis evaluasi, silakan hubungi:</p>
+      <ul style="padding-left: 1.2rem; margin-top: 0.5rem; font-size: 0.94rem;">
+        <li><strong>Guru Mata Pelajaran:</strong> Avida Virya, S.Pd. (Guru PAI & Budi Pekerti)</li>
+        <li><strong>Satuan Pendidikan:</strong> SMK Negeri 3 Bone, Kabupaten Bone</li>
+        <li><strong>Kanal Bantuan Kelas:</strong> Grup Pembelajaran PAI Kelas XI SMK Negeri 3 Bone</li>
+      </ul>
+    </div>
+
+    <div class="bottom-nav">
+      <button class="btn-outline" onclick="switchTab(3)">← Kembali ke Kuis Evaluasi</button>
+      <button class="btn-primary" onclick="switchTab(0)">Kembali ke Awal (Beranda) ↺</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p><strong>Portal Belajar Muamalah Interaktif PAI SMK (Versi Final v1.0)</strong></p>
+    <p>Dikembangkan oleh <strong>Avida Virya, S.Pd.</strong> — SMK Negeri 3 Bone • Program 10.000 Karya Digital Guru Tahun 2026</p>
+    <p style="margin-top: 0.35rem; opacity: 0.8;">Sumber Materi: Al-Qur'an Kemenag RI & Buku Teks PAI dan Budi Pekerti Fase F Kemendikbudristek.</p>
+  </div>
+</footer>
+
+<script>
+  const questions = [
+    {
+      q: "1. Sebuah bengkel praktik siswa menawarkan jasa servis dengan sistem tarif yang tidak dijelaskan di awal, sehingga pelanggan baru mengetahui rincian biaya yang jauh lebih mahal setelah motor selesai dibongkar. Dalam fikih muamalah, praktik ini termasuk larangan...",
+      options: [
+        "A. Mudharabah karena pembagian hasil tidak merata",
+        "B. Gharar karena adanya ketidakjelasan harga dan objek transaksi di awal akad",
+        "C. Murabahah karena mengambil margin keuntungan terlalu besar",
+        "D. Wakalah karena menyerahkan pekerjaan kepada pihak ketiga"
+      ],
+      answer: 1,
+      explain: "Ketidakjelasan spesifikasi layanan dan besaran harga sejak awal menimbulkan unsur gharar (ketidakpastian) yang merugikan salah satu pihak."
+    },
+    {
+      q: "2. Dua siswa SMK sepakat membuka usaha desain grafis. Siswa A menyetor modal Rp2.000.000 dan ikut bekerja, sedangkan Siswa B menyetor modal Rp1.000.000 dan juga ikut mengelola pesanan. Akad kerja sama yang paling tepat untuk usaha tersebut adalah...",
+      options: [
+        "A. Syirkah 'Inan",
+        "B. Ijarah Muntahiyah Bittamlik",
+        "C. Wadiah Yad Amanah",
+        "D. Qardhul Hasan"
+      ],
+      answer: 0,
+      explain: "Syirkah 'Inan adalah kerja sama usaha di mana dua pihak atau lebih sama-sama menyertakan modal dan tenaga dengan porsi yang tidak harus sama."
+    },
+    {
+      q: "3. Mengapa transaksi jual beli murabahah di bank syariah berbeda secara prinsip dengan kredit berbunga di bank konvensional?",
+      options: [
+        "A. Bank syariah tidak mengambil keuntungan sama sekali dari nasabah",
+        "B. Cicilan pada bank syariah berubah-ubah mengikuti suku bunga pasar",
+        "C. Bank syariah membeli barang terlebih dahulu lalu menjualnya dengan margin disepakati tetap di awal",
+        "D. Bank syariah hanya melayani transaksi tunai tanpa cicilan"
+      ],
+      answer: 2,
+      explain: "Pada akad murabahah, objek transaksi berupa barang riil yang dimiliki penjual lalu dijual dengan harga pokok + margin tetap yang disepakati bersama."
+    },
+    {
+      q: "4. Seorang penjual daring mencantumkan foto produk asli bermerek, tetapi barang yang dikirim kepada pembeli adalah barang tiruan tanpa pemberitahuan. Dampak hukum terhadap akad tersebut adalah...",
+      options: [
+        "A. Sah dan tidak ada hak pembatalan bagi pembeli",
+        "B. Mengandung unsur tadlis sehingga pembeli memiliki hak khiyar (memilih melanjutkan atau membatalkan)",
+        "C. Termasuk akad salam yang sah karena barang sudah dikirim",
+        "D. Diperbolehkan selama pembeli tidak mengajukan komplain"
+      ],
+      answer: 1,
+      explain: "Menyembunyikan cacat atau ketidaksesuaian kualitas barang disebut tadlis, yang memberikan hak khiyar 'aib bagi pembeli untuk membatalkan transaksi."
+    },
+    {
+      q: "5. Sikap utama seorang lulusan SMK yang mencerminkan etika muamalah Islami saat bekerja di dunia usaha dan industri adalah...",
+      options: [
+        "A. Mengutamakan target keuntungan pribadi meskipun mengurangi takaran bahan",
+        "B. Menunda penyelesaian pesanan pelanggan demi mengerjakan proyek sampingan",
+        "C. Menjaga amanah spesifikasi pekerjaan, tepat waktu, dan jujur dalam laporan keuangan",
+        "D. Menaikkan harga secara sepihak saat pelanggan dalam keadaan terdesak"
+      ],
+      answer: 2,
+      explain: "Amanah, kejujuran (shiddiq), dan transparansi merupakan fondasi utama etika kerja dan muamalah dalam Islam."
+    }
+  ];
+
+  function renderQuiz() {
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = questions.map((item, idx) => `
+      <div class="question-item" id="q-box-${idx}">
+        <p class="q-text">${item.q}</p>
+        ${item.options.map((opt, oIdx) => `
+          <label class="option-label">
+            <input type="radio" name="q${idx}" value="${oIdx}" />
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+        <div class="feedback-msg" id="fb-${idx}"></div>
+      </div>
+    `).join('');
+  }
+
+  function gradeQuiz() {
+    const name = document.getElementById('studentName').value.trim();
+    const cls = document.getElementById('studentClass').value.trim();
+    if (!name || !cls) {
+      alert("Silakan isi Nama Lengkap dan Kelas terlebih dahulu pada Langkah 1.");
+      return;
+    }
+    let correctCount = 0;
+    questions.forEach((item, idx) => {
+      const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+      const fb = document.getElementById(`fb-${idx}`);
+      fb.style.display = "block";
+      if (selected && parseInt(selected.value) === item.answer) {
+        correctCount++;
+        fb.className = "feedback-msg correct";
+        fb.innerHTML = `✓ Tepat! ${item.explain}`;
+      } else {
+        fb.className = "feedback-msg wrong";
+        fb.innerHTML = `✕ Belum tepat. Jawaban benar: <strong>${item.options[item.answer]}</strong>. ${item.explain}`;
+      }
+    });
+    const score = Math.round((correctCount / questions.length) * 100);
+    const banner = document.getElementById('scoreBanner');
+    banner.style.display = "block";
+    banner.innerHTML = `
+      <h4 style="font-size: 1.2rem; margin-bottom: 0.3rem;">Hasil Evaluasi: ${name} (${cls})</h4>
+      <p style="font-size: 1.6rem; font-weight: 800;">Skor Akhir: ${score} / 100 (${correctCount} dari ${questions.length} Benar)</p>
+      <p style="font-size: 0.9rem; margin-top: 0.3rem;">${score >= 80 ? 'Selamat! Anda telah melampaui KKTP dengan sangat baik.' : 'Silakan pelajari kembali bagian Materi & Infografis lalu coba ulangi kuis.'}</p>
+    `;
+    banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function resetQuiz() {
+    renderQuiz();
+    document.getElementById('scoreBanner').style.display = "none";
+  }
+
+  function switchTab(index) {
+    document.querySelectorAll('.page-section').forEach((sec, i) => {
+      sec.classList.toggle('active', i === index);
+    });
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', i === index);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleCase(id) {
+    const el = document.getElementById(id);
+    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  }
+
+  function submitReflection(e) {
+    e.preventDefault();
+    document.getElementById('refSuccess').style.display = 'block';
+  }
+
+  renderQuiz();
+</script>
+</body>
+</html>
